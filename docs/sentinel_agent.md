@@ -2,7 +2,7 @@
 
 ## 1. 功能说明
 Sentinel Agent 是 Z-Clear 贸易合规系统的实时政策哨兵模块。其主要职责是在单据信息提取完成后，基于 MariaDB 11.x Vector 引擎进行海关合规政策、HS 编码规则、RCEP 贸易协议的精准向量检索，随后使用大模型（glm-4）生成针对该商品的合规指导。
-本模块内置了严格的 RAG（Retrieval-Augmented Generation）防幻觉机制，强制要求模型仅基于检索到的法规原文生成回答，从根源上杜绝了伪造海关政策的风险。
+本模块内置了严格的 RAG（Retrieval-Augmented Generation）防幻觉机制，强制要求模型仅基于检索到的法规原文生成回答，旨在降低脱离检索证据生成内容的风险，仍需验证检索质量与人工复核。
 
 ## 2. PRD 对齐情况
 - **分支管理**：完全在 `feature/sentinel-agent` 分支进行独立开发，没有任何对 `main` 分支代码的直接破坏。
